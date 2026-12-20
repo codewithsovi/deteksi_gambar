@@ -1,0 +1,232 @@
+/* Sembunyikan elemen bawaan Streamlit yang tidak perlu */
+#MainMenu, footer, header[data-testid="stHeader"] {
+    visibility: hidden;
+    height: 0;
+}
+
+.block-container {
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+    max-width: 1200px;
+}
+
+/* Tipografi & warna dasar */
+html, body, [class*="css"] {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    color: #111827;
+}
+
+/* Navbar */
+.nav-logo-placeholder {
+    display: inline-block;
+    background-color: #D9D9D9;
+    color: #111827;
+    font-weight: 700;
+    padding: 0.55rem 1.25rem;
+    border-radius: 6px;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+}
+
+/* Hero Section (Beranda) */
+.hero-box {
+    background-color: #D9D9D9;
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    padding: 5.5rem 4rem;
+    margin-top: 1.2rem;
+    margin-bottom: 4.5rem;
+}
+
+.hero-title {
+    font-size: 3.4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0 0 0.75rem 0;
+    color: #111827;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #1F2937;
+    margin-bottom: 2rem;
+    max-width: 480px;
+}
+
+/* Tombol aksen kuning (Deteksi Sekarang) */
+div.stButton > button[kind="primary"] {
+    background-color: #E0C73B;
+    color: #111827;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    padding: 0.65rem 1.8rem;
+    font-size: 0.95rem;
+    transition: background-color 0.2s ease;
+}
+
+div.stButton > button[kind="primary"]:hover {
+    background-color: #CCB42F;
+    color: #111827;
+}
+
+/* Tombol teks di Navbar */
+div.stButton > button[kind="secondary"] {
+    background: transparent;
+    color: #111827;
+    border: none;
+    box-shadow: none;
+    font-weight: 500;
+    font-size: 1.05rem;
+    padding: 0.45rem 0.6rem;
+}
+
+div.stButton > button[kind="secondary"]:hover {
+    color: #B49A18;
+    background: transparent;
+}
+
+/* Section Tentang Model (Bagian Bawah Beranda) */
+.about-section {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+.about-title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+    color: #111827;
+}
+
+.about-desc {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #374151;
+    margin-bottom: 1.8rem;
+    max-width: 460px;
+}
+
+.feature-card {
+    background-color: #E0C73B;
+    color: #111827;
+    border-radius: 8px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-top: 1.5rem;
+}
+
+.feature-card span {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 400;
+    margin-top: 0.4rem;
+    color: #1F2937;
+}
+
+/* Halaman Deteksi */
+.detect-title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+}
+
+.detect-hint {
+    text-align: right;
+    font-size: 0.95rem;
+    color: #374151;
+    line-height: 1.5;
+    padding-top: 0.5rem;
+}
+
+/* Kotak Error */
+.error-box {
+    background-color: #FF0000;
+    color: #FFFFFF;
+    padding: 1rem 1.25rem;
+    border-radius: 6px;
+    margin-top: 1rem;
+}
+
+.error-box-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+}
+
+.error-box-desc {
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+/* Hasil Prediksi */
+.result-heading {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.result-sub {
+    font-size: 0.9rem;
+    color: #4B5563;
+    margin-bottom: 0.2rem;
+}
+
+.result-label-ai {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #DC2626;
+    margin-bottom: 0.5rem;
+}
+
+.result-label-real {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #16A34A;
+    margin-bottom: 0.5rem;
+}
+
+.confidence-text-ai {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #DC2626;
+    margin-bottom: 0.45rem;
+}
+
+.confidence-text-real {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #16A34A;
+    margin-bottom: 0.45rem;
+}
+
+.progress-track {
+    width: 100%;
+    height: 16px;
+    background-color: #E5E7EB;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.progress-fill-ai {
+    height: 100%;
+    background-color: #FF0000;
+}
+
+.progress-fill-real {
+    height: 100%;
+    background-color: #16A34A;
+}
+
+.result-disclaimer {
+    font-size: 0.82rem;
+    color: #4B5563;
+    line-height: 1.45;
+}
