@@ -44,7 +44,7 @@ def render_navbar():
     col_logo, col_beranda, col_tentang, _ = st.columns([2.2, 1.1, 1.4, 5.3])
 
     with col_logo:
-        logo_path = "assets/logo.png"
+        logo_path = "assets/logo.jpeg"
         if os.path.exists(logo_path):
             st.image(logo_path, width=150)
         else:
@@ -66,7 +66,7 @@ def render_navbar():
 
 def tampil_beranda():
     # --- Hero Section ---
-    hero_bg_b64 = image_to_base64("assets/hero_bg.jpg")
+    hero_bg_b64 = image_to_base64("assets/hero_bg.jpeg")
     hero_bg_style = (
         f"background-image: linear-gradient(90deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.35) 100%), url('data:image/jpeg;base64,{hero_bg_b64}');"
         if hero_bg_b64
