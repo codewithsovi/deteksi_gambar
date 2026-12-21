@@ -323,3 +323,16 @@ div[data-testid="stFileUploader"] button:hover {
     padding-top: 1.2rem;
     border-top: 1px solid #E5E7EB;
 }
+
+/* Batasi tinggi tampilan preview gambar saja (tidak mengubah gambar asli untuk model) */
+div[data-testid="stImage"] img {
+    max-height: 360px !important;
+    width: auto !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    border-radius: 10px;
+    border: 1px solid #E5E7EB;
+    background-color: #F8FAFC;
+    display: block;
+    margin: 0 auto;
+}
