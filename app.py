@@ -1,177 +1,204 @@
-import base64
 import os
 import streamlit as st
 from predictor import predict_image
 
-# Konfigurasi halaman
 st.set_page_config(
-    page_title="TitikCitra — Deteksi Gambar Buatan AI",
+    page_title="Deteksi Gambar Buatan AI",
     page_icon="🔍",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
 
-# Muat CSS kustom
+
 def load_css(path: str = "styles.css"):
     if os.path.exists(path):
         with open(path, "r", encoding="utf-8") as f:
             st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
 
+
 load_css()
 
-# Inisialisasi state navigasi
 if "page" not in st.session_state:
     st.session_state.page = "beranda"
-if "scroll_to_about" not in st.session_state:
-    st.session_state.scroll_to_about = False
+
 if "uploader_key" not in st.session_state:
     st.session_state.uploader_key = 0
 
 
-def go_to(page_name: str, scroll_about: bool = False):
+def go_to(page_name: str):
     st.session_state.page = page_name
-    st.session_state.scroll_to_about = scroll_about
-
-
-def image_to_base64(path: str) -> str | None:
-    if os.path.exists(path):
-        with open(path, "rb") as img_file:
-            return base64.b64encode(img_file.read()).decode("utf-8")
-    return None
+    st.rerun()
 
 
 def render_navbar():
-    col_logo, col_beranda, col_tentang, _ = st.columns([2.2, 1.1, 1.4, 5.3])
+    col_logo, _, col_beranda, col_deteksi, col_cara = st.columns([2.2, 4.6, 1.0, 1.0, 1.2])
 
     with col_logo:
-        logo_path = "assets/logo.jpeg"
-        if os.path.exists(logo_path):
-            st.image(logo_path, width=150)
+        logo_png = "assets/logo.png"
+        logo_jpeg = "assets/logo.jpeg"
+        if os.path.exists(logo_png):
+            st.image(logo_png, width=180)
+        elif os.path.exists(logo_jpeg):
+            st.image(logo_jpeg, width=180)
         else:
             st.markdown(
-                '<div class="nav-logo-placeholder">TitikCitra</div>',
+                '<div class="nav-logo-placeholder"><span>Deteksi</span> Citra</div>',
                 unsafe_allow_html=True,
             )
 
     with col_beranda:
         if st.button("Beranda", key="nav_beranda", type="secondary"):
-            go_to("beranda", scroll_about=False)
-            st.rerun()
+            go_to("beranda")
 
-    with col_tentang:
-        if st.button("Tentang model", key="nav_tentang", type="secondary"):
-            go_to("beranda", scroll_about=True)
-            st.rerun()
+    with col_deteksi:
+        if st.button("Deteksi", key="nav_deteksi", type="secondary"):
+            go_to("deteksi")
+
+    # with col_cara:
+    #     st.markdown(
+    #         '<div style="text-align:right; padding-top:0.55rem;">'
+    #         '<a href="#cara-kerja" style="text-decoration:none; color:#4B5563; font-weight:500; font-size:0.95rem;">Cara Kerja</a>'
+    #         '</div>',
+    #         unsafe_allow_html=True,
+    #     )
+
+    st.markdown('<hr class="nav-divider">', unsafe_allow_html=True)
 
 
-def tampil_beranda():
-    # --- Hero Section ---
-    hero_bg_b64 = image_to_base64("assets/hero_bg.jpeg")
-    hero_bg_style = (
-        f"background-image: linear-gradient(90deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.35) 100%), url('data:image/jpeg;base64,{hero_bg_b64}');"
-        if hero_bg_b64
-        else ""
-    )
+def render_beranda():
+    col_left, _, col_right = st.columns([5.8, 0.8, 3.4])
+
+    with col_left:
+        st.markdown(
+            """
+            <h1 class="hero-title">Deteksi Gambar Buatan AI dalam Hitungan Detik</h1>
+            <p class="hero-desc">
+                Unggah gambar untuk memeriksa apakah gambar tersebut merupakan foto asli
+                atau buatan AI. Gambar diproses secara sementara dan tidak disimpan di server.
+            </p>
+            """,
+            unsafe_allow_html=True,
+        )
+
+        if st.button("Deteksi Sekarang →", key="cta_deteksi", type="primary"):
+            go_to("deteksi")
+
+        st.markdown(
+            """
+            <div class="hero-badge-row">
+                <div>✓ Gratis</div>
+                <div>✓ Cepat</div>
+                <div>✓ Privasi Terjaga</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
     st.markdown(
-        f"""
-        <div class="hero-box" style="{hero_bg_style}">
-            <h1 class="hero-title">TitikCitra</h1>
-            <p class="hero-subtitle">Cek keaslian gambar dengan cepat dan aman.</p>
+        """
+        <div class="dark-strip">
+            <div>CLIP ViT-L/14 <span>· Ekstraksi Fitur Citra</span></div>
+            <div>Linear SVM <span>· Klasifikasi Biner</span></div>
+            <div>Tanpa Simpan Data <span>· In-Memory Processing</span></div>
         </div>
         """,
         unsafe_allow_html=True,
     )
 
-    col_cta, _ = st.columns([2, 8])
-    with col_cta:
-        if st.button("Deteksi Sekarang", key="cta_hero", type="primary", use_container_width=True):
-            go_to("deteksi")
-            st.rerun()
+    st.markdown('<div id="cara-kerja"></div>', unsafe_allow_html=True)
+    col_info, _, col_steps = st.columns([4.2, 0.8, 5.0])
 
-    # Anchor scroll untuk menu "Tentang model"
-    st.markdown('<div id="tentang-model" style="margin-top: 5rem;"></div>', unsafe_allow_html=True)
-
-    if st.session_state.scroll_to_about:
+    with col_info:
         st.markdown(
             """
-            <script>
-                const el = window.parent.document.getElementById('tentang-model');
-                if (el) { el.scrollIntoView({ behavior: 'smooth' }); }
-            </script>
+            <h2 class="section-heading">Cara Menggunakan Detektor Gambar AI</h2>
+            <p class="section-sub">
+                Alat ini membantu memverifikasi gambar sebagai langkah awal mencegah
+                penyebaran hoaks dan manipulasi visual, termasuk gambar yang telah
+                melalui kompresi media sosial.
+            </p>
             """,
             unsafe_allow_html=True,
         )
-        st.session_state.scroll_to_about = False
 
-    # --- Section Tentang Model ---
-    col_left, _, col_right = st.columns([4.6, 0.8, 4.6])
-
-    with col_left:
+    with col_steps:
         st.markdown(
             """
-            <div class="about-section">
-                <h2 class="about-title">Mengapa<br>menggunakan<br>alat ini?</h2>
-                <p class="about-desc">
-                    Gambar buatan AI kini semakin realistis dan sulit dibedakan oleh mata manusia.
-                    Alat ini membantu memverifikasi apakah sebuah gambar merupakan foto asli atau
-                    buatan AI sebagai langkah awal mencegah penyebaran hoaks dan penipuan visual.
-                </p>
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <div>
+                    <div class="step-title">Unggah Gambar Anda</div>
+                    <div class="step-desc">Klik tombol Deteksi Sekarang lalu pilih atau seret gambar berformat JPG, JPEG, atau PNG.</div>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <div>
+                    <div class="step-title">Analisis Fitur dengan CLIP & SVM</div>
+                    <div class="step-desc">Sistem mengekstrak representasi fitur visual menggunakan CLIP ViT-L/14 lalu mengklasifikasikannya dengan model Linear SVM.</div>
+                </div>
+            </div>
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <div>
+                    <div class="step-title">Dapatkan Hasil yang Jelas</div>
+                    <div class="step-desc">Hasil estimasi keaslian gambar (Asli atau Buatan AI) langsung ditampilkan beserta persentase tingkat keyakinan model.</div>
+                </div>
             </div>
             """,
             unsafe_allow_html=True,
         )
-        if st.button("Deteksi Sekarang", key="cta_about", type="primary"):
-            go_to("deteksi")
-            st.rerun()
-
-    with col_right:
-        st.markdown("<div style='height: 7rem;'></div>", unsafe_allow_html=True)
-        c1, c2, c3 = st.columns(3)
-        with c1:
-            st.markdown(
-                '<div class="feature-card">Gratis<span>Tanpa biaya & tanpa daftar akun</span></div>',
-                unsafe_allow_html=True,
-            )
-        with c2:
-            st.markdown(
-                '<div class="feature-card">Cepat<span>Hasil muncul dalam hitungan detik</span></div>',
-                unsafe_allow_html=True,
-            )
-        with c3:
-            st.markdown(
-                '<div class="feature-card">Aman<span>Gambar tidak disimpan di server</span></div>',
-                unsafe_allow_html=True,
-            )
 
 
-def tampil_deteksi():
-    st.markdown("<div style='height: 1.5rem;'></div>", unsafe_allow_html=True)
-
-    # Header halaman deteksi
-    col_title, col_hint = st.columns([6, 4])
+def render_deteksi():
+    # Header 2 kolom sesuai wireframe
+    col_title, _, col_sub = st.columns([5.0, 1.0, 4.0])
     with col_title:
         st.markdown(
-            '<h1 class="detect-title">Deteksi Gambar<br>Buatan AI</h1>',
+            '<h1 class="hero-title" style="margin-top:0.5rem;">Deteksi Gambar<br>Buatan AI</h1>',
             unsafe_allow_html=True,
         )
-    with col_hint:
+    with col_sub:
         st.markdown(
-            '<p class="detect-hint">Unggah gambar untuk<br>mengetahui apakah gambar<br>tersebut asli atau buatan AI</p>',
+            """
+            <p style="text-align:right; color:#4B5563; font-size:0.98rem; line-height:1.6; padding-top:1.2rem;">
+                Unggah gambar untuk mengetahui apakah gambar tersebut asli atau buatan AI.
+            </p>
+            """,
             unsafe_allow_html=True,
         )
 
+    # Box upload dipindah ke halaman ini
     uploaded_file = st.file_uploader(
-        "Unggah gambar disini",
-        type=["jpg", "jpeg", "png"],
+        "Seret dan lepas gambar di sini, atau klik tombol di bawah",
         key=f"uploader_{st.session_state.uploader_key}",
-        help="Batas 200 MB (JPEG, JPG, PNG)",
+    )
+    st.markdown(
+        '<div class="upload-card-hint">Mendukung format JPG, JPEG, dan PNG. Maksimal ukuran 200 MB</div>',
+        unsafe_allow_html=True,
     )
 
     if uploaded_file is None:
         return
 
-    # Jalankan prediksi
+    allowed_ext = {".jpg", ".jpeg", ".png"}
+    file_ext = os.path.splitext(uploaded_file.name)[1].lower()
+    if file_ext not in allowed_ext:
+        st.markdown(
+            f"""
+            <div class="error-box">
+                <div class="error-box-title">Format berkas tidak didukung ({file_ext or 'tidak dikenal'})</div>
+                <div class="error-box-desc">
+                    Mohon unggah gambar berformat JPG, JPEG, atau PNG.
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        return
+
+    st.markdown("<div style='height: 1.8rem;'></div>", unsafe_allow_html=True)
+
     try:
         with st.spinner("Menganalisis gambar..."):
             result = predict_image(uploaded_file)
@@ -181,7 +208,7 @@ def tampil_deteksi():
             <div class="error-box">
                 <div class="error-box-title">Berkas tidak dapat diproses</div>
                 <div class="error-box-desc">
-                    Pastikan gambar berformat (JPEG, JPG, PNG) dan tidak rusak, lalu unggah kembali.
+                    Pastikan gambar berformat JPG, JPEG, atau PNG dan tidak rusak, lalu unggah kembali.
                 </div>
             </div>
             """,
@@ -189,8 +216,8 @@ def tampil_deteksi():
         )
         return
 
-    # Tampilan Hasil Prediksi (2 kolom)
-    col_img, _, col_res = st.columns([4.6, 0.8, 4.6])
+    # Hasil 2 kolom sesuai wireframe
+    col_img, _, col_res = st.columns([4.7, 0.6, 4.7])
 
     with col_img:
         head_name, head_close = st.columns([8.5, 1.5])
@@ -201,7 +228,7 @@ def tampil_deteksi():
                 st.session_state.uploader_key += 1
                 st.rerun()
 
-        st.image(result["image"], use_container_width=True)
+        st.image(result["image"], width="stretch")
 
     with col_res:
         is_ai = result["is_ai"]
@@ -227,9 +254,19 @@ def tampil_deteksi():
         )
 
 
+def render_footer():
+    st.markdown(
+        '<div class="app-footer">© 2026 Sovi · Deteksi Citra</div>',
+        unsafe_allow_html=True,
+    )
+
+
 # --- Alur Utama ---
 render_navbar()
+
 if st.session_state.page == "beranda":
-    tampil_beranda()
+    render_beranda()
 else:
-    tampil_deteksi()
+    render_deteksi()
+
+render_footer()
