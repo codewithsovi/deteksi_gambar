@@ -1,195 +1,275 @@
-/* Sembunyikan elemen bawaan Streamlit yang tidak perlu */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* Sembunyikan elemen bawaan Streamlit */
 #MainMenu, footer, header[data-testid="stHeader"] {
     visibility: hidden;
     height: 0;
 }
 
+/* Full-width yang pas di layar laptop */
 .block-container {
-    padding-top: 1.5rem;
-    padding-bottom: 3rem;
-    max-width: 1200px;
+    padding-top: 1rem !important;
+    padding-bottom: 2.5rem !important;
+    padding-left: 3.5rem !important;
+    padding-right: 3.5rem !important;
+    max-width: 100% !important;
 }
 
-/* Tipografi & warna dasar */
 html, body, [class*="css"] {
-    font-family: "Inter", "Segoe UI", sans-serif;
+    font-family: "Plus Jakarta Sans", "Inter", sans-serif;
     color: #111827;
+    background-color: #FFFFFF;
 }
 
-/* Navbar */
-.nav-logo-placeholder {
-    display: inline-block;
-    background-color: #D9D9D9;
-    color: #111827;
-    font-weight: 700;
-    padding: 0.55rem 1.25rem;
-    border-radius: 6px;
-    font-size: 1rem;
-    letter-spacing: 0.02em;
-}
-
-/* Hero Section (Beranda) */
-.hero-box {
-    background-color: #D9D9D9;
-    background-size: cover;
-    background-position: center;
-    border-radius: 12px;
-    padding: 5.5rem 4rem;
-    margin-top: 1.2rem;
-    margin-bottom: 4.5rem;
-}
-
-.hero-title {
-    font-size: 3.4rem;
-    font-weight: 800;
-    line-height: 1.1;
-    margin: 0 0 0.75rem 0;
-    color: #111827;
-}
-
-.hero-subtitle {
-    font-size: 1.1rem;
-    font-weight: 500;
-    color: #1F2937;
-    margin-bottom: 2rem;
-    max-width: 480px;
-}
-
-/* Tombol aksen kuning (Deteksi Sekarang) */
-div.stButton > button[kind="primary"] {
-    background-color: #E0C73B;
-    color: #111827;
+/* Navbar ramping */
+.nav-divider {
     border: none;
-    border-radius: 6px;
-    font-weight: 700;
-    padding: 0.65rem 1.8rem;
+    border-bottom: 1px solid #E5E7EB;
+    margin: 0.6rem -3.5rem 2.2rem -3.5rem;
+}
+
+.nav-logo-placeholder {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: #111827;
+    letter-spacing: -0.02em;
+    padding-top: 0.25rem;
+}
+
+.nav-logo-placeholder span {
+    color: #2563EB;
+}
+
+/* Tombol navigasi teks */
+div.stButton > button[kind="secondary"] {
+    background: transparent;
+    color: #374151;
+    border: none;
+    box-shadow: none;
+    font-weight: 500;
     font-size: 0.95rem;
+    padding: 0.45rem 0.6rem;
+    transition: color 0.15s ease;
+}
+
+div.stButton > button[kind="secondary"]:hover {
+    color: #2563EB;
+    background: transparent;
+}
+
+/* Hero + Deteksi (Kolom Kiri) */
+.hero-title {
+    font-size: 2.75rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin: 1.8rem 0 1rem 0;
+    color: #111827;
+}
+
+.hero-desc {
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: #4B5563;
+    max-width: 500px;
+    margin-bottom: 1.4rem;
+}
+
+.hero-badge-row {
+    display: flex;
+    gap: 1.2rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: #374151;
+    margin-top: 1.2rem;
+}
+
+/* Kartu Upload (Kolom Kanan) */
+.upload-card-hint {
+    text-align: center;
+    font-size: 0.82rem;
+    color: #6B7280;
+    margin-top: 0.6rem;
+}
+
+section[data-testid="stFileUploaderDropzone"] > div > div > span,
+section[data-testid="stFileUploaderDropzone"] small {
+    display: none !important;
+}
+
+div.stButton > button[kind="primary"] {
+    background-color: #2563EB !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    font-size: 1rem !important;
+    padding: 0.7rem 1.8rem !important;
+    margin-top: 0.4rem !important;
     transition: background-color 0.2s ease;
 }
 
 div.stButton > button[kind="primary"]:hover {
-    background-color: #CCB42F;
-    color: #111827;
+    background-color: #1D4ED8 !important;
 }
 
-/* Tombol teks di Navbar */
-div.stButton > button[kind="secondary"] {
-    background: transparent;
-    color: #111827;
+div[data-testid="stFileUploader"] {
+    background-color: #F8FAFC;
+    border: 2px dashed #CBD5E1;
+    border-radius: 14px;
+    padding: 1.5rem 1.25rem;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+
+div[data-testid="stFileUploader"]:hover {
+    border-color: #2563EB;
+    background-color: #EFF6FF;
+}
+
+div[data-testid="stFileUploader"] section {
+    background-color: transparent;
     border: none;
-    box-shadow: none;
-    font-weight: 500;
-    font-size: 1.05rem;
-    padding: 0.45rem 0.6rem;
+    padding: 0;
 }
 
-div.stButton > button[kind="secondary"]:hover {
-    color: #B49A18;
-    background: transparent;
-}
-
-/* Section Tentang Model (Bagian Bawah Beranda) */
-.about-section {
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-}
-
-.about-title {
-    font-size: 2.4rem;
-    font-weight: 800;
-    line-height: 1.15;
-    margin-bottom: 1.2rem;
-    color: #111827;
-}
-
-.about-desc {
-    font-size: 1rem;
-    line-height: 1.65;
-    color: #374151;
-    margin-bottom: 1.8rem;
-    max-width: 460px;
-}
-
-.feature-card {
-    background-color: #E0C73B;
-    color: #111827;
+div[data-testid="stFileUploader"] button {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border: none;
     border-radius: 8px;
-    padding: 1.5rem 1rem;
-    text-align: center;
-    font-weight: 700;
-    font-size: 1.05rem;
-    margin-top: 1.5rem;
+    font-weight: 600;
+    padding: 0.55rem 1.25rem;
 }
 
-.feature-card span {
-    display: block;
-    font-size: 0.82rem;
+div[data-testid="stFileUploader"] button:hover {
+    background-color: #1D4ED8;
+    color: #FFFFFF;
+}
+
+/* Strip Pemisah Gelap (Ala Undetectable AI) */
+.dark-strip {
+    background-color: #0F172A;
+    color: #F8FAFC;
+    padding: 1.15rem 3.5rem;
+    margin: 3.5rem -3.5rem 3.5rem -3.5rem;
+    width: calc(100% + 7rem);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    flex-wrap: wrap;
+}
+
+.dark-strip span {
+    color: #94A3B8;
     font-weight: 400;
-    margin-top: 0.4rem;
-    color: #1F2937;
 }
 
-/* Halaman Deteksi */
-.detect-title {
-    font-size: 2.4rem;
+/* Section Cara Menggunakan */
+.section-heading {
+    font-size: 2rem;
     font-weight: 800;
-    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #111827;
+    margin-bottom: 0.6rem;
+}
+
+.section-sub {
+    font-size: 0.98rem;
+    color: #4B5563;
+    line-height: 1.6;
     margin-bottom: 1.5rem;
 }
 
-.detect-hint {
-    text-align: right;
+.step-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 1.1rem 1.35rem;
+    margin-bottom: 0.9rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.step-num {
+    min-width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background-color: #EFF6FF;
+    color: #2563EB;
+    font-weight: 800;
     font-size: 0.95rem;
-    color: #374151;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step-title {
+    font-weight: 700;
+    font-size: 0.98rem;
+    color: #111827;
+    margin-bottom: 0.2rem;
+}
+
+.step-desc {
+    font-size: 0.88rem;
+    color: #4B5563;
     line-height: 1.5;
-    padding-top: 0.5rem;
 }
 
 /* Kotak Error */
 .error-box {
-    background-color: #FF0000;
-    color: #FFFFFF;
+    background-color: #FEF2F2;
+    border: 1px solid #FCA5A5;
+    color: #991B1B;
     padding: 1rem 1.25rem;
-    border-radius: 6px;
+    border-radius: 10px;
     margin-top: 1rem;
 }
 
 .error-box-title {
     font-weight: 700;
     font-size: 0.95rem;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.2rem;
 }
 
 .error-box-desc {
     font-size: 0.85rem;
-    line-height: 1.4;
+    line-height: 1.45;
 }
 
 /* Hasil Prediksi */
 .result-heading {
-    font-size: 1.5rem;
+    font-size: 1.35rem;
     font-weight: 800;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.35rem;
 }
 
 .result-sub {
-    font-size: 0.9rem;
-    color: #4B5563;
-    margin-bottom: 0.2rem;
+    font-size: 0.88rem;
+    color: #6B7280;
+    margin-bottom: 0.15rem;
 }
 
 .result-label-ai {
-    font-size: 1.8rem;
+    font-size: 1.75rem;
     font-weight: 800;
     color: #DC2626;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.4rem;
 }
 
 .result-label-real {
-    font-size: 1.8rem;
+    font-size: 1.75rem;
     font-weight: 800;
     color: #16A34A;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.4rem;
 }
 
 .confidence-text-ai {
@@ -208,25 +288,38 @@ div.stButton > button[kind="secondary"]:hover {
 
 .progress-track {
     width: 100%;
-    height: 16px;
+    height: 14px;
     background-color: #E5E7EB;
-    border-radius: 4px;
+    border-radius: 99px;
     overflow: hidden;
-    margin-bottom: 2rem;
+    margin-bottom: 1.4rem;
 }
 
 .progress-fill-ai {
     height: 100%;
-    background-color: #FF0000;
+    background-color: #EF4444;
+    border-radius: 99px;
 }
 
 .progress-fill-real {
     height: 100%;
     background-color: #16A34A;
+    border-radius: 99px;
 }
 
 .result-disclaimer {
     font-size: 0.82rem;
-    color: #4B5563;
-    line-height: 1.45;
+    color: #6B7280;
+    line-height: 1.5;
+    padding-top: 0.6rem;
+    border-top: 1px solid #F1F5F9;
+}
+
+.app-footer {
+    text-align: center;
+    font-size: 0.82rem;
+    color: #94A3B8;
+    margin-top: 3.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid #E5E7EB;
 }
